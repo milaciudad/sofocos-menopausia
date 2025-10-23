@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Controla los Sofocos! 5 Estrategias Naturales</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+        }
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            /* Default transition, will be overridden by JS for different phases */
+            transition: transform 4s ease-in-out, background-color 4s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .accordion-content {
+            max-height: 0; /* Asegura que esté cerrado por defecto */
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+        
+        <!-- 1. Título y Encabezado Atractivo --><header class="relative flex flex-col md:flex-row items-center gap-8 p-6 md:p-8 rounded-2xl bg-white shadow-lg mb-12">
+            <!-- Espacio para Imagen/Logo --><div class="w-64 h-96 md:w-72 md:h-[480px] rounded-lg flex-shrink-0 overflow-hidden">
+                <img src="https://images.squidge.org/images/2025/10/19/MILA-CIUDAD-MI-HISTORIA.png" alt="Foto de Mila Ciudad" class="w-full h-full object-cover">
+            </div>
+            
+            <!-- Contenedor de Texto --><div class="text-center md:text-left">
+                <h1 class="text-4xl md:text-5xl font-bold text-cyan-700">¡Controla los Sofocos!</h1>
+                <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mt-2">5 Estrategias Naturales para tu Bienestar en la Menopausia</h2>
+                <p class="text-gray-600 mt-4">Recupera tu frescura y equilibrio.</p>
+            </div>
+
+            <!-- Botón de Salir --><a href="https://www.milaciudad.com/" target="_blank" rel="noopener noreferrer" class="absolute top-4 right-4 bg-gray-100 hover:bg-gray-200 text-cyan-800 font-semibold py-2 px-4 rounded-lg shadow-sm transition-colors text-sm">
+                Salir
+            </a>
+        </header>
+
+        <!-- 2. Sección Central Interactiva: "Las 5 Estrategias Clave" --><main class="bg-white p-6 md:p-10 rounded-2xl shadow-lg">
+            <h3 class="text-2xl font-bold text-center mb-8 text-cyan-700">Las 5 Estrategias Clave</h3>
+            <div class="flex flex-wrap justify-center gap-4 md:gap-6 text-center">
+                
+                <!-- Estrategia 1: Alimentación --><button onclick="openModal('alimentacionModal')" class="strategy-card group flex flex-col items-center p-4 bg-green-50 rounded-xl hover:bg-green-100 transition-all duration-300 transform hover:scale-105 w-32">
+                    <div class="bg-green-200 p-4 rounded-full mb-3">
+                        <svg class="w-8 h-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-5.747-5.747h11.494"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.5 5.5a5.5 5.5 0 11-11 0 5.5 5.5 0 0111 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 8.5a.5.5 0 11-1 0 .5.5 0 011 0z"></path></svg>
+                    </div>
+                    <span class="font-semibold text-green-800">Ajusta tu Alimentación</span>
+                </button>
+
+                <!-- Estrategia 2: Respiración --><button onclick="openModal('respiracionModal')" class="strategy-card group flex flex-col items-center p-4 bg-blue-50 rounded-xl hover:bg-blue-100 transition-all duration-300 transform hover:scale-105 w-32">
+                    <div class="bg-blue-200 p-4 rounded-full mb-3">
+                        <svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h8a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.8 4.8a2.5 2.5 0 013.4 0M12.8 4.8a2.5 2.5 0 013.4 0M12 18v2m-3-2v2m6-2v2"></path></svg>
+                    </div>
+                    <span class="font-semibold text-blue-800">Técnicas de Respiración</span>
+                </button>
+
+                <!-- Estrategia 3: Ejercicio --><button onclick="openModal('ejercicioModal')" class="strategy-card group flex flex-col items-center p-4 bg-orange-50 rounded-xl hover:bg-orange-100 transition-all duration-300 transform hover:scale-105 w-32">
+                    <div class="bg-orange-200 p-4 rounded-full mb-3">
+                       <svg class="w-8 h-8 text-orange-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <span class="font-semibold text-orange-800">Haz Ejercicio Físico</span>
+                </button>
+
+                <!-- Estrategia 4: Suplementos --><button onclick="openModal('suplementosModal')" class="strategy-card group flex flex-col items-center p-4 bg-cyan-50 rounded-xl hover:bg-cyan-100 transition-all duration-300 transform hover:scale-105 w-32">
+                    <div class="bg-cyan-200 p-4 rounded-full mb-3">
+                        <svg class="w-8 h-8 text-cyan-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <span class="font-semibold text-cyan-800">Suplementos Naturales</span>
+                </button>
+
+                <!-- Estrategia 5: Entorno y Estrés --><button onclick="openModal('entornoModal')" class="strategy-card group flex flex-col items-center p-4 bg-purple-50 rounded-xl hover:bg-purple-100 transition-all duration-300 transform hover:scale-105 w-32">
+                    <div class="bg-purple-200 p-4 rounded-full mb-3">
+                        <svg class="w-8 h-8 text-purple-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <span class="font-semibold text-purple-800">Entorno y Estrés</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- 3. Conclusión y Llamada a la Acción --><footer class="text-center mt-12 p-8 bg-white rounded-2xl shadow-lg">
+            <p class="text-gray-700 mb-6">Estas 5 estrategias, respaldadas por la ciencia, pueden ser tu kit de herramientas para vivir la menopausia con mayor bienestar. Combínalas y descubre qué funciona mejor para ti.</p>
+            <div class="bg-cyan-100 border-l-4 border-cyan-500 text-cyan-800 p-4 rounded-md" role="alert">
+                <p class="font-bold">Recuerda siempre consultar a un profesional de la salud</p>
+                <p>Antes de realizar cambios drásticos en tu estilo de vida o tomar suplementos. Tu seguridad es lo primero.</p>
+            </div>
+            <p class="text-gray-500 text-sm mt-8">© 2025 Mila Ciudad</p>
+        </footer>
+    </div>
+
+
+    <!-- Modals --><!-- Modal 1: Alimentación --><div id="alimentacionModal" class="modal-backdrop hidden" onclick="closeModal('alimentacionModal')">
+        <div class="modal-content bg-white w-11/12 md:max-w-2xl rounded-2xl p-8 shadow-2xl" onclick="event.stopPropagation()">
+            <h4 class="text-2xl font-bold text-green-700 mb-4">Nutrición para tu Equilibrio Hormonal</h4>
+            
+            <div class="mb-6">
+                <h5 class="font-semibold text-lg mb-3">Alimentos Aliados</h5>
+                <ul class="space-y-3">
+                    <li class="flex items-start"><span class="text-green-500 mr-2">✔</span> <div><strong>Soja, lino, garbanzos:</strong> Ricos en fitoestrógenos para regular tus hormonas.</div></li>
+                    <li class="flex items-start"><span class="text-green-500 mr-2">✔</span> <div><strong>Nueces, chía, pescado azul:</strong> Omega-3 para regular tu temperatura.</div></li>
+                    <li class="flex items-start"><span class="text-green-500 mr-2">✔</span> <div><strong>Verduras de hoja verde:</strong> Magnesio y antioxidantes para el bienestar general.</div></li>
+                </ul>
+            </div>
+            
+            <div class="mb-6">
+                <h5 class="font-semibold text-lg mb-3">Desencadenantes a Evitar</h5>
+                 <ul class="space-y-3">
+                    <li class="flex items-center"><span class="text-red-500 mr-2">✖</span> Cafeína</li>
+                    <li class="flex items-center"><span class="text-red-500 mr-2">✖</span> Alcohol</li>
+                    <li class="flex items-center"><span class="text-red-500 mr-2">✖</span> Picantes y comidas calientes</li>
+                </ul>
+            </div>
+            
+            <button onclick="closeModal('alimentacionModal')" class="mt-6 bg-green-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 transition-colors" aria-label="Cerrar">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal 2: Respiración --><div id="respiracionModal" class="modal-backdrop hidden" onclick="closeModal('respiracionModal')">
+        <div class="modal-content bg-white w-11/12 md:max-w-2xl rounded-2xl p-8 shadow-2xl" onclick="event.stopPropagation()">
+            <h4 class="text-2xl font-bold text-blue-700 mb-4">Respira y Calma el Fuego Interior</h4>
+            <p class="mb-4"><strong>Técnica de Respiración Abdominal:</strong> Activa tu sistema parasimpático para reducir la intensidad de los sofocos.</p>
+            
+            <div class="flex flex-col items-center p-6 bg-blue-50 rounded-lg">
+                <div id="breathingCircle" class="breathing-circle bg-blue-200">
+                    <span id="breathingText" class="font-semibold text-blue-800 text-lg">Presiona Iniciar</span>
+                </div>
+                <button id="breathingButton" class="mt-4 bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors">Iniciar</button>
+            </div>
+            
+            <p class="mt-6 text-center text-sm text-gray-600"><strong>Mención especial:</strong> Prueba el pranayama refrescante del yoga para un alivio instantáneo.</p>
+            <button onclick="closeModal('respiracionModal')" class="mt-6 bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors" aria-label="Cerrar">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal 3: Ejercicio --><div id="ejercicioModal" class="modal-backdrop hidden" onclick="closeModal('ejercicioModal')">
+        <div class="modal-content bg-white w-11/12 md:max-w-2xl rounded-2xl p-8 shadow-2xl" onclick="event.stopPropagation()">
+            <h4 class="text-2xl font-bold text-orange-700 mb-4">Muévete para Sentirte Mejor</h4>
+            <p class="mb-4"><strong>Beneficios clave:</strong> Mejora los síntomas, el estado de ánimo y la calidad del sueño.</p>
+            <div class="bg-orange-50 p-4 rounded-lg mb-4">
+                <p class="text-orange-800 font-semibold"><strong>Dato importante:</strong> Mantener un peso saludable también reduce la intensidad de los sofocos.</p>
+            </div>
+            
+            <div class="space-y-2">
+                <div>
+                    <button class="accordion-button w-full text-left font-semibold p-3 bg-orange-100 hover:bg-orange-200 transition-colors duration-200 rounded-lg flex justify-between items-center" data-target="caminar">
+                        <span>Caminar</span>
+                        <svg class="w-5 h-5 text-orange-700 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="caminar" class="accordion-content p-3 text-sm text-gray-700">
+                        Excelente para la salud cardiovascular y ósea. Es de bajo impacto y accesible para todos los niveles de condición física.
+                    </div>
+                </div>
+                <div>
+                    <button class="accordion-button w-full text-left font-semibold p-3 bg-orange-100 hover:bg-orange-200 transition-colors duration-200 rounded-lg flex justify-between items-center" data-target="yoga">
+                        <span>Yoga</span>
+                        <svg class="w-5 h-5 text-orange-700 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="yoga" class="accordion-content p-3 text-sm text-gray-700">
+                        Combina posturas físicas, técnicas de respiración y meditación para reducir el estrés, mejorar la flexibilidad y calmar el sistema nervioso.
+                    </div>
+                </div>
+                <div>
+                    <button class="accordion-button w-full text-left font-semibold p-3 bg-orange-100 hover:bg-orange-200 transition-colors duration-200 rounded-lg flex justify-between items-center" data-target="natacion">
+                        <span>Natación</span>
+                        <svg class="w-5 h-5 text-orange-700 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="natacion" class="accordion-content p-3 text-sm text-gray-700">
+                        Un ejercicio de cuerpo completo y sin impacto que refresca el cuerpo, ideal para aliviar la sensación de calor.
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="closeModal('ejercicioModal')" class="mt-6 bg-orange-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition-colors" aria-label="Cerrar">Cerrar</button>
+        </div>
+    </div>
+    
+    <!-- Modal 4: Suplementos --><div id="suplementosModal" class="modal-backdrop hidden" onclick="closeModal('suplementosModal')">
+        <div class="modal-content bg-white w-11/12 md:max-w-2xl rounded-2xl p-8 shadow-2xl" onclick="event.stopPropagation()">
+            <h4 class="text-2xl font-bold text-cyan-700 mb-4">Apoyos de la Naturaleza</h4>
+            
+            <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md mb-6" role="alert">
+                <p class="font-bold">¡Importante!</p>
+                <p>Consulta siempre con tu especialista antes de usar cualquier suplemento.</p>
+            </div>
+            
+             <div class="space-y-2">
+                <div>
+                    <button class="accordion-button w-full text-left font-semibold p-3 bg-cyan-100 hover:bg-cyan-200 transition-colors duration-200 rounded-lg flex justify-between items-center" data-target="salvia">
+                        <span>Salvia</span>
+                        <svg class="w-5 h-5 text-cyan-700 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="salvia" class="accordion-content p-3 text-sm text-gray-700">Utilizada tradicionalmente por sus propiedades para reducir la sudoración excesiva.</div>
+                </div>
+                <div>
+                    <button class="accordion-button w-full text-left font-semibold p-3 bg-cyan-100 hover:bg-cyan-200 transition-colors duration-200 rounded-lg flex justify-between items-center" data-target="cimicifuga">
+                        <span>Cimicifuga racemosa</span>
+                         <svg class="w-5 h-5 text-cyan-700 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="cimicifuga" class="accordion-content p-3 text-sm text-gray-700">Uno de los suplementos más estudiados para el alivio de los sofocos y otros síntomas vasomotores.</div>
+                </div>
+                 <div>
+                    <button class="accordion-button w-full text-left font-semibold p-3 bg-cyan-100 hover:bg-cyan-200 transition-colors duration-200 rounded-lg flex justify-between items-center" data-target="trebol">
+                        <span>Trébol rojo</span>
+                        <svg class="w-5 h-5 text-cyan-700 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="trebol" class="accordion-content p-3 text-sm text-gray-700">Contiene isoflavonas (fitoestrógenos) que pueden ayudar a equilibrar las fluctuaciones hormonales.</div>
+                </div>
+                <div>
+                    <button class="accordion-button w-full text-left font-semibold p-3 bg-cyan-100 hover:bg-cyan-200 transition-colors duration-200 rounded-lg flex justify-between items-center" data-target="magnesio">
+                        <span>Magnesio</span>
+                        <svg class="w-5 h-5 text-cyan-700 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="magnesio" class="accordion-content p-3 text-sm text-gray-700">
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>Regulación hormonal:</strong> Ayuda a equilibrar las hormonas, lo que puede mitigar los sofocos y la sudoración nocturna.</li>
+                            <li><strong>Regulación de la temperatura:</strong> Ayuda a regular la temperatura corporal, lo que puede reducir la intensidad y frecuencia de los sofocos.</li>
+                            <li><strong>Mejora del sueño y el estado de ánimo:</strong> Puede mejorar la calidad del sueño y aliviar el estrés y la ansiedad, síntomas que a menudo acompañan a los sofocos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <button class="accordion-button w-full text-left font-semibold p-3 bg-cyan-100 hover:bg-cyan-200 transition-colors duration-200 rounded-lg flex justify-between items-center" data-target="ashwagandha">
+                        <span>Ashwagandha</span>
+                        <svg class="w-5 h-5 text-cyan-700 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="ashwagandha" class="accordion-content p-3 text-sm text-gray-700">
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>Regulación del cortisol:</strong> Ayuda a regular la hormona del estrés, el cortisol. Niveles elevados de cortisol pueden empeorar los sofocos.</li>
+                            <li><strong>Reducción del estrés:</strong> Al reducir el estrés, puede disminuir la aparición y severidad de los síntomas de la menopausia en general.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="closeModal('suplementosModal')" class="mt-6 bg-cyan-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-cyan-700 transition-colors" aria-label="Cerrar">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Modal 5: Entorno y Estrés --><div id="entornoModal" class="modal-backdrop hidden" onclick="closeModal('entornoModal')">
+        <div class="modal-content bg-white w-11/12 md:max-w-2xl rounded-2xl p-8 shadow-2xl" onclick="event.stopPropagation()">
+            <h4 class="text-2xl font-bold text-purple-700 mb-4">Crea tu Oasis de Frescura y Paz</h4>
+            
+            <div class="mb-6">
+                <h5 class="font-semibold text-lg mb-3">Consejos para el entorno</h5>
+                <ul class="space-y-3">
+                    <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-purple-600 focus:ring-purple-500 mr-3"><label>Mantente en ambientes frescos.</label></li>
+                    <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-purple-600 focus:ring-purple-500 mr-3"><label>Usa ropa ligera y en capas.</label></li>
+                    <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-purple-600 focus:ring-purple-500 mr-3"><label>Hidrátate con agua fría.</label></li>
+                    <li class="flex items-center"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-purple-600 focus:ring-purple-500 mr-3"><label>Utiliza ventiladores.</label></li>
+                </ul>
+            </div>
+            
+             <div class="mb-6">
+                <h5 class="font-semibold text-lg mb-3">Técnicas antiestrés</h5>
+                <p class="text-gray-600">Meditación, relajación, yoga, masaje, mindfulness.</p>
+            </div>
+            
+            <div class="bg-purple-50 p-4 rounded-lg">
+                <p class="text-purple-800 font-semibold"><strong>Recordatorios finales:</strong> Evita el tabaco y cuida la calidad de tu sueño.</p>
+            </div>
+
+            <button onclick="closeModal('entornoModal')" class="mt-6 bg-purple-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-purple-700 transition-colors" aria-label="Cerrar">Cerrar</button>
+        </div>
+    </div>
+
+
+<script>
+    // --- Modal Logic ---
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.remove('hidden');
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.add('hidden');
+        document.body.style.overflow = 'auto';
+        // Stop breathing animation if closing that modal
+        if (modalId === 'respiracionModal') {
+            stopBreathing();
+        }
+    }
+
+    // --- Breathing Animation Logic ---
+    const breathingButton = document.getElementById('breathingButton');
+    const breathingCircle = document.getElementById('breathingCircle');
+    const breathingText = document.getElementById('breathingText');
+    let breathingInterval;
+    let isBreathing = false;
+    const breathingCycle = [
+        { text: 'Inhala (4s)', duration: 4000, scale: 1.5, color: '#a7f3d0' }, // mint green
+        { text: 'Mantén (4s)', duration: 4000, scale: 1.5, color: '#bfdbfe' }, // light blue
+        { text: 'Exhala (8s)', duration: 8000, scale: 1, color: '#e0e7ff' }, // light indigo
+    ];
+
+    function startBreathing() {
+        isBreathing = true;
+        breathingButton.textContent = 'Detener';
+        let currentStep = 0;
+
+        function doStep() {
+            if (!isBreathing) return;
+            const step = breathingCycle[currentStep];
+            breathingText.textContent = step.text;
+
+            const durationInSeconds = step.duration / 1000;
+            breathingCircle.style.transition = `transform ${durationInSeconds}s ease-in-out, background-color ${durationInSeconds}s ease-in-out`;
+            
+            setTimeout(() => {
+                breathingCircle.style.transform = `scale(${step.scale})`;
+                breathingCircle.style.backgroundColor = step.color;
+            }, 10);
+            
+            currentStep = (currentStep + 1) % breathingCycle.length;
+            breathingInterval = setTimeout(doStep, step.duration);
+        }
+        doStep();
+    }
+
+    function stopBreathing() {
+        isBreathing = false;
+        clearTimeout(breathingInterval);
+        breathingButton.textContent = 'Iniciar';
+        breathingText.textContent = 'Presiona Iniciar';
+        
+        breathingCircle.style.transition = 'transform 0.5s ease-in-out, background-color 0.5s ease-in-out';
+        breathingCircle.style.transform = 'scale(1)';
+        breathingCircle.style.backgroundColor = '#dbeafe'; // Reset to default blue
+    }
+
+    breathingButton.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isBreathing) {
+            stopBreathing();
+        } else {
+            startBreathing();
+        }
+    });
+
+    // --- Accordion Logic ---
+    document.querySelectorAll('.accordion-button').forEach(clickedButton => {
+        clickedButton.addEventListener('click', () => {
+            const modalContent = clickedButton.closest('.modal-content');
+            if (!modalContent) return;
+
+            const targetContent = document.getElementById(clickedButton.dataset.target);
+            const targetIcon = clickedButton.querySelector('svg');
+            const wasActive = clickedButton.classList.contains('active');
+
+            // 1. Cerrar todos los acordeones en este modal
+            modalContent.querySelectorAll('.accordion-button').forEach(button => {
+                button.classList.remove('active');
+                button.querySelector('svg')?.classList.remove('rotate-180');
+                const content = document.getElementById(button.dataset.target);
+                if (content) {
+                    content.style.maxHeight = '0';
+                }
+            });
+
+            // 2. Si el que se clickeó no estaba activo, abrirlo.
+            if (!wasActive && targetContent) {
+                clickedButton.classList.add('active');
+                targetIcon?.classList.add('rotate-180');
+                targetContent.style.maxHeight = targetContent.scrollHeight + "px";
+            }
+        });
+    });
+
+</script>
+
+</body>
+</html>
+
+
